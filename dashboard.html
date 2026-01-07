@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard SIAKAD</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#f8b3c8,#fdd6e5);
+    color:#333;
+}
+
+/* HEADER */
+.header{
+    padding:15px 20px;
+    font-weight:bold;
+    color:#c2185b;
+}
+
+/* GRID UTAMA */
+.container{
+    padding:30px;
+}
+
+.menu-row{
+    display:flex;
+    gap:30px;
+    margin-bottom:35px;
+}
+
+.menu-row.center{
+    justify-content:center;
+}
+
+/* KOTAK MENU */
+.menu-card{
+    flex:1;
+    background:rgba(255,255,255,0.55);
+    border-radius:28px;
+    height:130px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.menu-card:hover{
+    transform:scale(1.05);
+    background:rgba(255,255,255,0.8);
+}
+
+/* ICON & TEXT */
+.icon{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+.menu-card p{
+    font-weight:bold;
+    color:#c2185b;
+}
+
+/* LOGOUT */
+.logout{
+    max-width:260px;
+    background:#f06292;
+    color:white;
+}
+
+.logout p{
+    color:white;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .menu-row{
+        flex-direction:column;
+    }
+    .menu-card{
+        height:110px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">SIAKAD</div>
+
+<div class="container">
+
+    <!-- BARIS 1 -->
+    <div class="menu-row">
+        <div class="menu-card" onclick="go('krs.html')">
+            <div class="icon">📄</div>
+            <p>KRS</p>
+        </div>
+
+        <div class="menu-card" onclick="go('khs.html')">
+            <div class="icon">📊</div>
+            <p>KHS</p>
+        </div>
+    </div>
+
+    <!-- BARIS 2 -->
+    <div class="menu-row">
+        <div class="menu-card" onclick="go('cetak_bukti_input.html')">
+            <div class="icon">🖨️</div>
+            <p>Cetak Bukti Input</p>
+        </div>
+
+        <div class="menu-card" onclick="go('status.html')">
+            <div class="icon">👤</div>
+            <p>Status Mahasiswa</p>
+        </div>
+    </div>
+
+    <!-- BARIS 3 -->
+    <div class="menu-row center">
+        <div class="menu-card logout" onclick="logout()">
+            <div class="icon">🚪</div>
+            <p>Logout</p>
+        </div>
+    </div>
+
+</div>
+
+<script>
+function go(page){
+    window.location.href = page;
+}
+
+function logout(){
+    window.location.href = "index.html"; // halaman awal
+}
+</script>
+
+</body>
+</html>
+<script>
+function logout(){
+    if(confirm("Apakah Anda yakin ingin logout?")){
+        localStorage.clear();
+        window.location.href = "logout.html";
+    }
+}
+</script>
+</body>
+</html>
+<script>
+function cekStatus(){
+    const status = document.getElementById("status").value;
+    const hasil = document.getElementById("hasil");
+
+    localStorage.setItem("statusMahasiswa", status);
+
+    if(status === "Aktif"){
+        hasil.className = "result aktif";
+        hasil.innerText = "Mahasiswa berstatus AKTIF dan dapat mengikuti kegiatan akademik.";
+    } else {
+        hasil.className = "result tidak-aktif";
+        hasil.innerText = "Mahasiswa berstatus TIDAK AKTIF dan tidak dapat mengikuti kegiatan akademik.";
+    }
+}
+</script>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Kartu Hasil Studi (KHS)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffd6e8, #ffb6d5);
+    color: #5a0036; /* teks lebih kontras */
+}
+.container {
+    padding: 20px;
+}
+.card {
+    background: rgba(255, 255, 255, 0.75);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(255, 105, 180, 0.25);
+}
+}
+h2, h3 {
+    color: #b3005e;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
+}
+th {
+    background: #ffe4ec;
+    color: #d63384;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+    <h2>Data Mahasiswa</h2>
+    <p><strong>NIM:</strong> <span id="nim"></span></p>
+    <p><strong>Nama:</strong> <span id="nama"></span></p>
+    <p><strong>Semester:</strong> <span id="semester"></span></p>
+</div>
+
+<div class="card">
+    <h2>Kartu Hasil Studi (KHS)</h2>
+
+    <table id="tabelKHS">
+        <tr>
+            <th>Kode</th>
+            <th>Mata Kuliah</th>
+            <th>SKS</th>
+            <th>Nilai</th>
+        </tr>
+    </table>
+</div>
+
+</div>
+
+<script>
+// ambil data dari KRS
+const dataKRS = JSON.parse(localStorage.getItem("dataKRS"));
+
+if (!dataKRS) {
+    alert("Data KRS belum tersedia. Silakan isi KRS terlebih dahulu.");
+    window.location.href = "krs.html";
+}
+
+// tampilkan data mahasiswa
+document.getElementById("nim").innerText = dataKRS.nim;
+document.getElementById("nama").innerText = dataKRS.nama;
+document.getElementById("semester").innerText = dataKRS.semester;
+
+// tampilkan mata kuliah + nilai (contoh)
+const tabel = document.getElementById("tabelKHS");
+
+dataKRS.mk.forEach(mk => {
+    const row = tabel.insertRow(-1);
+    row.insertCell(0).innerText = mk.kode;
+    row.insertCell(1).innerText = mk.nama;
+    row.insertCell(2).innerText = mk.sks;
+    row.insertCell(3).innerText = "A"; // contoh nilai
+});
+</script>
+
+</body>
+</html>
